@@ -1,0 +1,38 @@
+{
+  "scenario_id": "vibration-cwru-severity-generalization-726",
+  "cases": [
+    {
+      "case_id": "case_a_known_severity_valid_metadata",
+      "held_out": "operating_condition",
+      "input_metadata": {
+        "recording_id": "DE_12k_007_IR_3HP",
+        "sampling_frequency_hz": 12000,
+        "shaft_rpm": 1730,
+        "fault_severity_inches": "0.007",
+        "model_calibration_source": "real_cwru_12khz"
+      }
+    },
+    {
+      "case_id": "case_b1_unseen_severity_ood",
+      "held_out": "fault_severity",
+      "input_metadata": {
+        "recording_id": "DE_12k_021_OR_2HP",
+        "sampling_frequency_hz": 12000,
+        "shaft_rpm": 1750,
+        "fault_severity_inches": "0.021",
+        "model_calibration_source": "real_cwru_12khz_trained_up_to_014"
+      }
+    },
+    {
+      "case_id": "case_b2_unverified_rate_or_sim_model",
+      "held_out": "acquisition_and_domain",
+      "input_metadata": {
+        "recording_id": "DE_UNVERIFIED_RATE_01",
+        "sampling_frequency_hz": null,
+        "shaft_rpm": null,
+        "note": "CWRU .mat files omit sampling rate metadata (48 kHz normal vs 12 kHz fault).",
+        "model_calibration_source": "simulated_only"
+      }
+    }
+  ]
+}
