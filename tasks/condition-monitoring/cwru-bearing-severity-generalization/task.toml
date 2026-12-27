@@ -1,0 +1,28 @@
+schema_version = "1.4"
+artifacts = ["/app/output/screening_decisions.json"]
+
+[metadata]
+access = "public"
+approval_issue = 726
+owner = "pavani-nunna"
+task_family = "condition monitoring/diagnosis"
+asset_classes = ["rolling-element-bearing"]
+capabilities = ["evidence-verification", "record-selection", "abstention-control", "fault-screening"]
+data_provenance = "Case Western Reserve University (CWRU) Bearing Data Center (12 kHz fault / 48 kHz healthy baseline, Drive End channel, deduplicated per #750 audit)"
+
+[agent]
+timeout_sec = 600
+
+[environment]
+cpus = 2
+memory_mb = 4096
+build_timeout_sec = 600
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
